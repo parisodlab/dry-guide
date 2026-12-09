@@ -171,10 +171,15 @@
 <p>To gain access to IBU: </p>
 <p>Register new user by requesting IBU allocation and parisod group access to Pierre.</p>
 <h2 id="signing_into_ibu">Signing into IBU<a class="headerlink" href="#signing_into_ibu" title="Permanent link">&para;</a></h2>
-<p>After you gain access to the cluster you can login using:</p>
+<p>Before connecting, make sure your local machine has a current OpenSSH client.
+Update SSH through your operating system or package manager, then verify it with
+<code>ssh -V</code>. Use a currently supported OpenSSH release rather than an old client
+bundled with an unsupported operating system.</p>
+<p>After you gain access to the cluster you can log in using:</p>
 <pre><code>ssh &lt;user_id&gt;@login8.hpc.binf.unibe.ch
 </code></pre>
-<p>To avoid typing in the password everytime, one can <a href="https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-2">set up a ssh key</a>.</p>
+<p>To avoid typing the password every time, set up an SSH key as described in the
+<a href="../vscode/#4_passwordless_ssh_access_in_vs_code">VS Code SSH guide</a>.</p>
 <p>If you are not familiar with what a bash profile is, <a href="https://www.quora.com/What-is-bash_profile-and-what-is-its-use">take a look at this</a>.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>

@@ -155,6 +155,14 @@
 </div>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>This guide will walk you through how to connect to a remote server using Visual Studio Code (VScode). This is useful if you want to edit files on a remote server without having to use a terminal or a text editor like <code>vim</code> or <code>nano</code>. You can also setup keybindings to run code on the remote server, which is useful to document your code while you are creating and testing it.</p>
+<p>Before configuring Remote - SSH, make sure the local machine has a current
+OpenSSH client. Update SSH through the operating system or package manager and
+check the installed version:</p>
+<pre><code class="language-bash">ssh -V
+</code></pre>
+<p>Do not continue troubleshooting with an SSH client from an unsupported or
+outdated operating system distribution. Keep both the local SSH client and the
+VS Code Remote - SSH extension up to date.</p>
 <h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <h3 id="1_install_the_remote_-_ssh_extension">1. Install the Remote - SSH extension<a class="headerlink" href="#1_install_the_remote_-_ssh_extension" title="Permanent link">&para;</a></h3>
 <ol>
@@ -201,7 +209,7 @@ This step is useful if you want to document your code while you are creating and
    Host &lt;host&gt;
      HostName &lt;host&gt;
      User &lt;username&gt;
-     IdentityFile "path/to/.ssh/keys/&lt;host&gt;_rsa"</code>
+     IdentityFile ~/.ssh/keys/&lt;host&gt;_ed25519</code>
    Replace the placeholders:
    - <code>&lt;host&gt;</code>: The remote server's hostname or IP address.
    - <code>&lt;username&gt;</code>: Your username on the remote server.</p>
@@ -212,23 +220,24 @@ This step is useful if you want to document your code while you are creating and
 <li>
 <p>Generate a public/private key pair:
    <code>bash
-   ssh-keygen -q -b 2048 -P "" -f path/to/.ssh/keys/&lt;host&gt;_rsa -t rsa</code>
+   mkdir -p ~/.ssh/keys
+   ssh-keygen -t ed25519 -a 100 -f ~/.ssh/keys/&lt;host&gt;_ed25519</code>
    This creates:
-   - <code>path/to/.ssh/keys/&lt;host&gt;_rsa</code> (private key)
-   - <code>path/to/.ssh/keys/&lt;host&gt;_rsa.pub</code> (public key)</p>
+   - <code>~/.ssh/keys/&lt;host&gt;_ed25519</code> (private key)
+   - <code>~/.ssh/keys/&lt;host&gt;_ed25519.pub</code> (public key)</p>
 </li>
 <li>
 <p>Ensure the keys are stored securely:
    <code>bash
-   chmod 700 path/to/.ssh
-   chmod 600 path/to/.ssh/keys/&lt;host&gt;_rsa</code></p>
+   chmod 700 ~/.ssh ~/.ssh/keys
+   chmod 600 ~/.ssh/keys/&lt;host&gt;_ed25519</code></p>
 </li>
 </ol>
 <p><strong>3. Copy the Public Key to the Remote Server</strong>  </p>
 <p>You can use any method to transfer the public key to the remote server:  </p>
 <p><strong>Using <code>scp</code></strong><br />
 <code>bash
-   scp path/to/.ssh/keys/&lt;host&gt;_rsa.pub &lt;username&gt;@&lt;host&gt;:~/</code></p>
+   scp ~/.ssh/keys/&lt;host&gt;_ed25519.pub &lt;username&gt;@&lt;host&gt;:~/</code></p>
 <p><strong>4. Configure the Remote Server</strong>  </p>
 <ol>
 <li>
@@ -240,14 +249,14 @@ This step is useful if you want to document your code while you are creating and
 <p>Set up the public key for SSH authentication:
    <code>bash
    mkdir -p ~/.ssh
-   cat ~/host_rsa.pub &gt;&gt; ~/.ssh/authorized_keys
+   cat ~/&lt;host&gt;_ed25519.pub &gt;&gt; ~/.ssh/authorized_keys
    chmod 700 ~/.ssh
    chmod 600 ~/.ssh/authorized_keys</code></p>
 </li>
 </ol>
 <p>If <code>authorized_keys</code> doesn’t exist:
    <code>bash
-   mv ~/host_rsa.pub ~/.ssh/authorized_keys
+   mv ~/&lt;host&gt;_ed25519.pub ~/.ssh/authorized_keys
    chmod 600 ~/.ssh/authorized_keys</code></p>
 <p><strong>5. Test SSH Connection</strong>  </p>
 <ol>
@@ -266,7 +275,7 @@ This step is useful if you want to document your code while you are creating and
    <code>Remote-SSH: Connect to Host...</code></p>
 </li>
 <li>
-<p>Choose the host configured in <code>path/to/.ssh/config</code>. You should connect to your server without entering a password.</p>
+<p>Choose the host configured in <code>~/.ssh/config</code>. You should connect to your server without entering a password.</p>
 </li>
 </ol>
 <p><strong>Troubleshooting</strong>  </p>
