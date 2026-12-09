@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Snakemake - Parisod Lab Dry Guide</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Snakemake";
+        var mkdocs_page_input_path = "ibu-snakemake.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Parisod Lab Dry Guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Start Here</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../intro/">Lab Introduction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../best_practices/">Computational Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Management</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../data-organization/">Data Organization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ena/">Data Submission on ENA</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">IBU</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-intro/">Access and Job Submission</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Snakemake</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#before_running">Before running</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dry_run">Dry run</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#execute_on_ibu">Execute on IBU</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#re-run_after_a_failure">Re-run after a failure</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#inspect_a_rule">Inspect a rule</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#unlock_a_workflow">Unlock a workflow</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-conda/">Conda</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Computing Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../bash/">Command Line</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vscode/">VS Code</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../r/">R</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../shiny/">Shiny</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../github/">Source Control with Git and VS Code</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sequencing Workflow</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-sample-sheets/">Sample Sheets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-trimming/">Trimming</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-mapping/">Mapping</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Site Maintenance</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../labsite/">Parisod Lab Website</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Parisod Lab Dry Guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">IBU</li>
+      <li class="breadcrumb-item active">Snakemake</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/parisodlab/dry-guide/edit/master/docs/ibu-snakemake.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="running_snakemake_on_ibu">Running Snakemake on IBU<a class="headerlink" href="#running_snakemake_on_ibu" title="Permanent link">&para;</a></h1>
+<p>Snakemake coordinates pipeline execution and can submit individual rules to
+SLURM. Install Snakemake in a project or workflow environment and keep the
+version in that environment's specification.</p>
+<h2 id="before_running">Before running<a class="headerlink" href="#before_running" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Work from the workflow directory.</li>
+<li>Activate the workflow's Conda environment.</li>
+<li>Confirm that the sample sheet and configuration files are complete.</li>
+<li>Ensure the SLURM profile supplied by the repository is present.</li>
+<li>Create any log directory expected by the profile or command.</li>
+<li>Run a dry run before submitting jobs.</li>
+</ol>
+<p>See <a href="../ibu-conda/">Conda on IBU</a> for environment management and
+<a href="../ibu-intro/">IBU access</a> for interactive and batch-job basics.</p>
+<h2 id="dry_run">Dry run<a class="headerlink" href="#dry_run" title="Permanent link">&para;</a></h2>
+<p>A dry run checks workflow syntax, inputs, and the planned job graph without
+executing rules:</p>
+<pre><code class="language-bash">snakemake --snakefile Snakefile --profile slurm --dry-run
+</code></pre>
+<p>If the repository uses a different entry point, replace <code>Snakefile</code> with the
+documented workflow file.</p>
+<h2 id="execute_on_ibu">Execute on IBU<a class="headerlink" href="#execute_on_ibu" title="Permanent link">&para;</a></h2>
+<p>Use the repository's profile:</p>
+<pre><code class="language-bash">mkdir -p logs
+snakemake --snakefile Snakefile \
+  --profile slurm \
+  2&gt;&amp;1 | tee logs/snakemake.log
+</code></pre>
+<p>Run the command from <code>screen</code> or <code>tmux</code> only when needed for the coordinator
+process. The profile should submit computational work through SLURM; do not run
+workflow rules directly on a login node.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="re-run_after_a_failure">Re-run after a failure<a class="headerlink" href="#re-run_after_a_failure" title="Permanent link">&para;</a></h3>
+<p>Fix the reported cause, then run the same command again. Completed outputs are
+reused by Snakemake.</p>
+<h3 id="inspect_a_rule">Inspect a rule<a class="headerlink" href="#inspect_a_rule" title="Permanent link">&para;</a></h3>
+<p>Use the dry-run output to identify the failing rule and check:</p>
+<ul>
+<li>whether every input path exists;</li>
+<li>whether the sample identifiers in the sample sheet match configuration;</li>
+<li>whether the rule's environment is available;</li>
+<li>whether the SLURM log records insufficient memory or time; and</li>
+<li>whether a partially written output must be removed before retrying.</li>
+</ul>
+<h3 id="unlock_a_workflow">Unlock a workflow<a class="headerlink" href="#unlock_a_workflow" title="Permanent link">&para;</a></h3>
+<p>Only after confirming that no Snakemake process from the workflow is still
+running:</p>
+<pre><code class="language-bash">snakemake --snakefile Snakefile --unlock
+</code></pre>
+<p>Do not unlock an active workflow because doing so permits concurrent processes
+to modify the same outputs.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../ibu-intro/" class="btn btn-neutral float-left" title="Access and Job Submission"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../ibu-conda/" class="btn btn-neutral float-right" title="Conda">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/parisodlab/dry-guide" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../ibu-intro/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../ibu-conda/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Sample Sheets - Parisod Lab Dry Guide</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Sample Sheets";
+        var mkdocs_page_input_path = "pipeline-sample-sheets.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Parisod Lab Dry Guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Start Here</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../intro/">Lab Introduction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../best_practices/">Computational Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Management</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../data-organization/">Data Organization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ena/">Data Submission on ENA</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">IBU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-intro/">Access and Job Submission</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-snakemake/">Snakemake</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-conda/">Conda</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Computing Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../bash/">Command Line</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vscode/">VS Code</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../r/">R</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../shiny/">Shiny</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../github/">Source Control with Git and VS Code</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sequencing Workflow</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Sample Sheets</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#required_format">Required format</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#example">Example</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#before_running_the_workflow">Before running the workflow</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#common_problems">Common problems</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-trimming/">Trimming</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-mapping/">Mapping</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Site Maintenance</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../labsite/">Parisod Lab Website</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Parisod Lab Dry Guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Sequencing Workflow</li>
+      <li class="breadcrumb-item active">Sample Sheets</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/parisodlab/dry-guide/edit/master/docs/pipeline-sample-sheets.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="sequencing_sample_sheets">Sequencing Sample Sheets<a class="headerlink" href="#sequencing_sample_sheets" title="Permanent link">&para;</a></h1>
+<p><code>snakeGATK4_v2</code> reads its sequencing metadata from the tab-separated file
+configured as <code>META</code> in <code>config.yaml</code>. Each row describes one FASTQ read pair.
+If a biological sample was sequenced in multiple lanes or runs, use one row for
+each read group and repeat the same <code>sample</code> value.</p>
+<h2 id="required_format">Required format<a class="headerlink" href="#required_format" title="Permanent link">&para;</a></h2>
+<p>The file must have a header and these columns, in any order:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample</code></td>
+<td>Biological sample identifier. Rows with the same value are merged after alignment.</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td>Unique identifier for this read group. It must occur only once in the file and is used in output filenames.</td>
+</tr>
+<tr>
+<td><code>sample_barcode</code></td>
+<td>Sample barcode used in the Picard read-group fields.</td>
+</tr>
+<tr>
+<td><code>flowcell_barcode</code></td>
+<td>Flow-cell identifier.</td>
+</tr>
+<tr>
+<td><code>lane</code></td>
+<td>Lane identifier, for example <code>L001</code>.</td>
+</tr>
+<tr>
+<td><code>pop</code></td>
+<td>Population or analysis group. Currently retained as metadata for downstream use.</td>
+</tr>
+<tr>
+<td><code>ploidy</code></td>
+<td>Number of chromosome copies passed to GATK. Keep the value consistent across all rows for a sample.</td>
+</tr>
+<tr>
+<td><code>fq1</code></td>
+<td>Path to the first read (<code>R1</code>) FASTQ.</td>
+</tr>
+<tr>
+<td><code>fq2</code></td>
+<td>Path to the second read (<code>R2</code>) FASTQ.</td>
+</tr>
+<tr>
+<td><code>flow_cell_type</code></td>
+<td>Optical duplicate pixel distance passed to Picard (<code>2500</code> for patterned flow cells or <code>100</code> for non-patterned data).</td>
+</tr>
+<tr>
+<td><code>pcr_indel_model</code></td>
+<td>GATK PCR indel model, usually <code>NONE</code> for PCR-free libraries or <code>CONSERVATIVE</code> otherwise.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Values are tab-separated. Do not use a comma-separated file, and do not add
+extra spaces before or after values. FASTQ paths are interpreted relative to
+the directory from which Snakemake is launched unless absolute paths are
+provided.</p>
+</div>
+<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">sample  prefix  sample_barcode  flowcell_barcode    lane    pop ploidy  fq1 fq2 flow_cell_type  pcr_indel_model
+PLANT01 PLANT01_run1_L1 PLANT01 H7TYWDRXX   L001    PopulationA 2   data/fastq/PLANT01_run1_L1_R1_001.fastq.gz  data/fastq/PLANT01_run1_L1_R2_001.fastq.gz  2500    NONE
+PLANT01 PLANT01_run1_L2 PLANT01 H7TYWDRXX   L002    PopulationA 2   data/fastq/PLANT01_run1_L2_R1_001.fastq.gz  data/fastq/PLANT01_run1_L2_R2_001.fastq.gz  2500    NONE
+PLANT02 PLANT02_run1_L1 PLANT02 H7TYWDRXX   L001    PopulationA 4   data/fastq/PLANT02_run1_L1_R1_001.fastq.gz  data/fastq/PLANT02_run1_L1_R2_001.fastq.gz  2500    NONE
+</code></pre>
+<p>In this example, both <code>PLANT01</code> read groups are processed separately and then
+combined under the same sample name.</p>
+<h2 id="before_running_the_workflow">Before running the workflow<a class="headerlink" href="#before_running_the_workflow" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Set <code>META</code> in <code>config.yaml</code> to the sample-sheet path.</li>
+<li>Check that every <code>prefix</code> is unique.</li>
+<li>Check that paired <code>fq1</code> and <code>fq2</code> files exist and are the expected mate pair.</li>
+<li>Confirm that <code>sample</code>, <code>ploidy</code>, and <code>pcr_indel_model</code> are consistent for
+   every row belonging to the same biological sample.</li>
+<li>Confirm <code>flow_cell_type</code> with the sequencing provider.</li>
+<li>Use <code>NA</code> for metadata that is unavailable to downstream analyses, not an
+   empty cell. The workflow still requires real values for fields it passes to
+   Picard or GATK.</li>
+<li>Run a dry run before submitting jobs:</li>
+</ol>
+<pre><code class="language-bash">snakemake --profile slurm --dry-run
+</code></pre>
+<h2 id="common_problems">Common problems<a class="headerlink" href="#common_problems" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The workflow skips or duplicates samples:</strong> <code>prefix</code> is not unique.</li>
+<li><strong>Picard creates ambiguous read groups:</strong> <code>flowcell_barcode</code>, <code>lane</code>, or
+  <code>sample_barcode</code> is missing or incorrect.</li>
+<li><strong>A sample is called with the wrong ploidy:</strong> rows sharing a <code>sample</code> value
+  have inconsistent <code>ploidy</code> values.</li>
+<li><strong>Both columns point to R1:</strong> verify the <code>fq2</code> paths; <code>fq1</code> and <code>fq2</code> must refer
+  to different members of the read pair.</li>
+<li><strong>Input files cannot be found:</strong> paths are incorrect relative to the
+  Snakemake launch directory.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../pipeline-overview/" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../pipeline-trimming/" class="btn btn-neutral float-right" title="Trimming">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/parisodlab/dry-guide" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../pipeline-overview/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../pipeline-trimming/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

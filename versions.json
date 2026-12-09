@@ -3,16 +3,21 @@
     "version": "[current",
     "title": "[current",
     "aliases": [
-      "date",
-      "version]"
+      "version]",
+      "date"
+    ]
+  },
+  {
+    "version": "2026-12-09",
+    "title": "2026-12-09",
+    "aliases": [
+      "latest"
     ]
   },
   {
     "version": "2025-11-27",
     "title": "2025-11-27",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "2025-05-15",

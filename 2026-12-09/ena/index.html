@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Data Submission on ENA - Parisod Lab Dry Guide</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Data Submission on ENA";
+        var mkdocs_page_input_path = "ena.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Parisod Lab Dry Guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Start Here</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../intro/">Lab Introduction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../best_practices/">Computational Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Management</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../data-organization/">Data Organization</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Data Submission on ENA</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#before_submission">Before submission</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lab_workflow">Lab workflow</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#naming_and_checksums">Naming and checksums</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#minimum_metadata_to_retain_locally">Minimum metadata to retain locally</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">IBU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-intro/">Access and Job Submission</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-snakemake/">Snakemake</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-conda/">Conda</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Computing Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../bash/">Command Line</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vscode/">VS Code</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../r/">R</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../shiny/">Shiny</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../github/">Source Control with Git and VS Code</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sequencing Workflow</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-sample-sheets/">Sample Sheets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-trimming/">Trimming</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-mapping/">Mapping</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Site Maintenance</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../labsite/">Parisod Lab Website</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Parisod Lab Dry Guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data Management</li>
+      <li class="breadcrumb-item active">Data Submission on ENA</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/parisodlab/dry-guide/edit/master/docs/ena.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="submitting_sequence_data_to_ena">Submitting Sequence Data to ENA<a class="headerlink" href="#submitting_sequence_data_to_ena" title="Permanent link">&para;</a></h1>
+<p>Submit raw sequencing data and complete metadata promptly to the European
+Nucleotide Archive (ENA) or the agreed project repository. Coordinate with the
+lab data manager before creating a study because an existing project or study
+may already be appropriate.</p>
+<h2 id="before_submission">Before submission<a class="headerlink" href="#before_submission" title="Permanent link">&para;</a></h2>
+<p>Collect:</p>
+<ul>
+<li>project and study information;</li>
+<li>a stable, unique identifier for every biological sample;</li>
+<li>collection, taxonomy, tissue, preservation, and experimental metadata;</li>
+<li>library and sequencing metadata;</li>
+<li>final compressed FASTQ names; and</li>
+<li>MD5 checksums for every submitted file.</li>
+</ul>
+<p>Use the ENA checklist that matches the organism and study. Do not copy values
+from an older spreadsheet without checking current permitted values.</p>
+<h2 id="lab_workflow">Lab workflow<a class="headerlink" href="#lab_workflow" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Check whether the project already has a study or BioProject accession.</li>
+<li>Register the study using the
+   <a href="https://www.ebi.ac.uk/ena/submit/webin/">ENA Webin portal</a>.</li>
+<li>Register samples with the appropriate ENA checklist.</li>
+<li>Upload read files using ENA's current Webin-CLI or Aspera/FTP instructions.</li>
+<li>Register experiments and runs, linking each library to the correct sample.</li>
+<li>Verify file names and MD5 checksums in the submission.</li>
+<li>Record study, sample, experiment, run, and submission accessions in the
+   project's metadata table.</li>
+<li>Set and document any required release or embargo date.</li>
+</ol>
+<p>Account credentials must not be stored in this guide, project code, shell
+history, or Git repositories. Ask the lab administrator for the designated
+submission account and approved credential-handling method.</p>
+<h2 id="naming_and_checksums">Naming and checksums<a class="headerlink" href="#naming_and_checksums" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Use one biological sample identifier consistently across collection metadata,
+  sequencing metadata, sample sheets, and publications.</li>
+<li>Use distinct library and run identifiers when one sample is sequenced multiple
+  times.</li>
+<li>Keep FASTQ filenames unique and unchanged after checksum calculation.</li>
+<li>Generate checksums only after file transfer is complete:</li>
+</ul>
+<pre><code class="language-bash">md5sum path/to/*.fastq.gz &gt; md5sums.txt
+md5sum --check md5sums.txt
+</code></pre>
+<p>If a file must be replaced, recalculate its checksum and update the submission
+before releasing the study.</p>
+<h2 id="minimum_metadata_to_retain_locally">Minimum metadata to retain locally<a class="headerlink" href="#minimum_metadata_to_retain_locally" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample_id</code></td>
+<td><code>BL001</code></td>
+</tr>
+<tr>
+<td><code>study_id</code></td>
+<td>ENA study or project accession</td>
+</tr>
+<tr>
+<td><code>species</code></td>
+<td><code>Biscutella laevigata</code></td>
+</tr>
+<tr>
+<td><code>collection_date</code></td>
+<td><code>2024-07-15</code></td>
+</tr>
+<tr>
+<td><code>collection_location</code></td>
+<td>location and coordinates in the required format</td>
+</tr>
+<tr>
+<td><code>tissue</code></td>
+<td><code>leaf</code></td>
+</tr>
+<tr>
+<td><code>library_id</code></td>
+<td><code>BL001_LIB02</code></td>
+</tr>
+<tr>
+<td><code>instrument_model</code></td>
+<td>current ENA permitted value</td>
+</tr>
+<tr>
+<td><code>fq1</code></td>
+<td>R1 FASTQ filename</td>
+</tr>
+<tr>
+<td><code>fq2</code></td>
+<td>R2 FASTQ filename</td>
+</tr>
+<tr>
+<td><code>fq1_md5</code></td>
+<td>MD5 for R1</td>
+</tr>
+<tr>
+<td><code>fq2_md5</code></td>
+<td>MD5 for R2</td>
+</tr>
+<tr>
+<td><code>sample_accession</code></td>
+<td>ENA sample accession after registration</td>
+</tr>
+<tr>
+<td><code>run_accession</code></td>
+<td>ENA run accession after submission</td>
+</tr>
+</tbody>
+</table>
+<p>Add organism- and experiment-specific fields required by the selected ENA
+checklist. Follow the latest
+<a href="https://ena-docs.readthedocs.io/en/latest/submit/general-guide.html">ENA submission documentation</a>
+if portal wording or upload methods differ from this guide.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../data-organization/" class="btn btn-neutral float-left" title="Data Organization"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../ibu-intro/" class="btn btn-neutral float-right" title="Access and Job Submission">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/parisodlab/dry-guide" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../data-organization/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../ibu-intro/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

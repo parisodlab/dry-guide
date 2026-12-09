@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Data Organization - Parisod Lab Dry Guide</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Data Organization";
+        var mkdocs_page_input_path = "data-organization.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Parisod Lab Dry Guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Start Here</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../intro/">Lab Introduction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../best_practices/">Computational Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Management</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Data Organization</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#storage_roles_one_line_each">Storage roles (one line each)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#quick_workflow_what_to_do">Quick workflow (what to do)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#connection_paths">Connection paths</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#backup_rules_p910">Backup rules (p910)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#quick_answers">Quick answers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#checklist_short">Checklist (short)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#contacts">Contacts</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ena/">Data Submission on ENA</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">IBU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-intro/">Access and Job Submission</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-snakemake/">Snakemake</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-conda/">Conda</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Computing Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../bash/">Command Line</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vscode/">VS Code</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../r/">R</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../shiny/">Shiny</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../github/">Source Control with Git and VS Code</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sequencing Workflow</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-sample-sheets/">Sample Sheets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-trimming/">Trimming</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-mapping/">Mapping</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Site Maintenance</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../labsite/">Parisod Lab Website</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Parisod Lab Dry Guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data Management</li>
+      <li class="breadcrumb-item active">Data Organization</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/parisodlab/dry-guide/edit/master/docs/data-organization.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="data_organization">Data Organization<a class="headerlink" href="#data_organization" title="Permanent link">&para;</a></h1>
+<p>Purpose: concise lab rules for accounts, storage locations, backup, and quick actions.</p>
+<hr />
+<h2 id="storage_roles_one_line_each">Storage roles (one line each)<a class="headerlink" href="#storage_roles_one_line_each" title="Permanent link">&para;</a></h2>
+<ul>
+<li>IBU — active analysis workspace (obtain from lab admin). Use for compute and working copies.</li>
+<li>BigData — permanent storage (write-once, read-many): <code>Archives/</code>, <code>Raw_data/</code>, <code>Shared/</code>, <code>Users/your_name/</code>.</li>
+<li>Common — shared light resources (protocols, presentations, greenhouse logs).</li>
+<li>p910 — gateway and temporary testing; only the <code>BACKUP</code> folder is auto-backed up (quota applies).</li>
+</ul>
+<hr />
+<h2 id="quick_workflow_what_to_do">Quick workflow (what to do)<a class="headerlink" href="#quick_workflow_what_to_do" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Submit raw data to <strong>ENA/NCBI</strong> with full metadata and embargo when required.</li>
+<li>Keep working copies on <strong>IBU</strong> and a permanent copy on <strong>BigData → Raw_data/</strong>.</li>
+<li>Run analyses on <strong>IBU</strong>; test on <strong>p910</strong> only. When finished, move final results to <strong>BigData</strong> (<code>Users/</code> or <code>Shared/</code>) and push scripts to GitHub.</li>
+<li>After publication, deposit to the public repository and move to <strong>BigData → Archives/</strong> with a README and DOI.</li>
+</ol>
+<hr />
+<h2 id="connection_paths">Connection paths<a class="headerlink" href="#connection_paths" title="Permanent link">&para;</a></h2>
+<ul>
+<li>BigData (macOS/Linux): <code>smb://bigdata.unifr.ch/science/biol/groupe_parisod/</code></li>
+<li>BigData (Windows): <code>\\bigdata.unifr.ch\science\biol\groupe_parisod\</code></li>
+<li>Common (macOS/Linux): <code>smb://common.unifr.ch/biol/_Ecologie/Parisod_group/</code></li>
+<li>Common (Windows): <code>\\common.unifr.ch\biol\_Ecologie\Parisod_group\</code></li>
+</ul>
+<hr />
+<h2 id="backup_rules_p910">Backup rules (p910)<a class="headerlink" href="#backup_rules_p910" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Only <code>/media/Data/BACKUP/your_name/</code> on p910 is auto-backed up nightly to BigData at 17:00.</li>
+<li>Per-user backup quota: <strong>1 TB</strong>. Clean up duplicates and obsolete files; contact lab admin if you need more.</li>
+<li>BigData is the canonical long-term store — do not rely on p910 alone.</li>
+</ul>
+<hr />
+<h2 id="quick_answers">Quick answers<a class="headerlink" href="#quick_answers" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Received raw data? ENA/NCBI → IBU (work) → BigData <code>Raw_data/</code> (store).</li>
+<li>Where run analysis? IBU. Test on p910. Never use BigData for heavy compute.</li>
+<li>Finished analysis? Move final outputs to BigData <code>Users/</code> or <code>Shared/</code>, push scripts to GitHub.</li>
+<li>Need to share protocol/presentation? Put it on Common → <code>Research_doc/</code> or <code>Presentations/</code>.</li>
+</ul>
+<hr />
+<h2 id="checklist_short">Checklist (short)<a class="headerlink" href="#checklist_short" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] Submit raw data with metadata</li>
+<li>[ ] Use IBU for analysis; BigData for permanent storage</li>
+<li>[ ] Version-control scripts on ParisodLab GitHub</li>
+<li>[ ] Place shared docs on Common</li>
+<li>[ ] Backup critical temp files to p910 <code>BACKUP/</code> only</li>
+<li>[ ] Add README and follow naming conventions</li>
+</ul>
+<hr />
+<h2 id="contacts">Contacts<a class="headerlink" href="#contacts" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Lab administrator — IBU accounts, quotas, storage policy</li>
+<li>System administrator — p910 and backup</li>
+<li>IT support — network drive connections</li>
+</ul>
+<hr />
+<p>Last updated: November 2025</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../best_practices/" class="btn btn-neutral float-left" title="Computational Best Practices"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../ena/" class="btn btn-neutral float-right" title="Data Submission on ENA">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/parisodlab/dry-guide" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../best_practices/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../ena/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

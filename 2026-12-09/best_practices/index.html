@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Computational Best Practices - Parisod Lab Dry Guide</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Computational Best Practices";
+        var mkdocs_page_input_path = "best_practices.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Parisod Lab Dry Guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Start Here</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../intro/">Lab Introduction</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Computational Best Practices</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#project_organization">Project organization</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#naming">Naming</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data_tables">Data tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#reproducibility">Reproducibility</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ibu">IBU</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#r_and_python">R and Python</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#before_archiving">Before archiving</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Management</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../data-organization/">Data Organization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ena/">Data Submission on ENA</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">IBU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-intro/">Access and Job Submission</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-snakemake/">Snakemake</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ibu-conda/">Conda</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Computing Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../bash/">Command Line</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vscode/">VS Code</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../r/">R</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../shiny/">Shiny</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../github/">Source Control with Git and VS Code</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sequencing Workflow</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-sample-sheets/">Sample Sheets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-trimming/">Trimming</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipeline-mapping/">Mapping</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Site Maintenance</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../labsite/">Parisod Lab Website</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Parisod Lab Dry Guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Start Here</li>
+      <li class="breadcrumb-item active">Computational Best Practices</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/parisodlab/dry-guide/edit/master/docs/best_practices.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="computational_best_practices">Computational Best Practices<a class="headerlink" href="#computational_best_practices" title="Permanent link">&para;</a></h1>
+<p>These rules make analyses easier to reproduce, review, and hand over. They
+apply unless a project has a documented reason to do something differently.</p>
+<h2 id="project_organization">Project organization<a class="headerlink" href="#project_organization" title="Permanent link">&para;</a></h2>
+<p>Every active project should have a clear owner, a <code>README</code>, and a structure that
+separates raw data, code, configuration, and generated output. A minimal layout
+is:</p>
+<pre><code class="language-text">project/
+├── README.md
+├── data/
+│   ├── raw/
+│   └── metadata/
+├── workflow/
+├── config/
+├── results/
+└── reports/
+</code></pre>
+<ul>
+<li>Keep raw data unchanged and read-only.</li>
+<li>Write code that reconstructs derived data instead of editing outputs manually.</li>
+<li>Document input locations, required software, commands, and expected outputs in
+  the project <code>README</code>.</li>
+<li>Add a short README to important output directories so another person can
+  identify how the files were produced.</li>
+<li>Remove obsolete intermediate files after preserving the inputs, code, and
+  final results needed to reproduce the analysis.</li>
+</ul>
+<h2 id="naming">Naming<a class="headerlink" href="#naming" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Do not use spaces in file or directory names.</li>
+<li>Use stable, descriptive names: <code>sample_id</code>, <code>population</code>, <code>collection_date</code>.</li>
+<li>Prefer ISO dates (<code>YYYY-MM-DD</code> or <code>YYYYMMDD</code>).</li>
+<li>Use extensions that match the file contents.</li>
+<li>Never use names such as <code>final_final2.tsv</code>; version code and configuration with
+  Git instead.</li>
+</ul>
+<h2 id="data_tables">Data tables<a class="headerlink" href="#data_tables" title="Permanent link">&para;</a></h2>
+<p>Use plain-text tables where practical. Keep data rectangular and consistent:</p>
+<ul>
+<li>each variable has one column;</li>
+<li>each observation has one row;</li>
+<li>each value has one cell;</li>
+<li>missing values are represented consistently, usually as <code>NA</code>;</li>
+<li>column names contain no spaces; and</li>
+<li>data values do not contain formatting or calculations.</li>
+</ul>
+<p>Use <code>.csv</code> or <code>.tsv</code> for exchange and analysis. Spreadsheets are suitable for data
+entry, but should be exported to a stable text format before analysis. Opening
+and re-saving a text table in spreadsheet software can silently change sample
+identifiers, dates, and numeric values.</p>
+<h2 id="reproducibility">Reproducibility<a class="headerlink" href="#reproducibility" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Store scripts and small configuration files in the
+  <a href="https://github.com/parisodlab">ParisodLab GitHub organization</a>.</li>
+<li>Commit meaningful changes rather than waiting until a project is complete.</li>
+<li>Record environment dependencies in a lock file or environment specification.</li>
+<li>Record the workflow repository and commit used for publication analyses.</li>
+<li>Keep the exact commands or workflow configuration used to generate important
+  results.</li>
+<li>Generate figures and tables from scripts rather than editing them by hand.</li>
+</ul>
+<p>Before handing over a project, confirm that a new user can follow the README
+from a clean checkout to the final results.</p>
+<h2 id="ibu">IBU<a class="headerlink" href="#ibu" title="Permanent link">&para;</a></h2>
+<p>Run analysis in <code>/data/projects/&lt;project&gt;/&lt;user_id&gt;</code> or the assigned user
+workspace, not in the home directory. Do not use BigData as a compute filesystem.</p>
+<p>Keep temporary Snakemake working files in IBU scratch storage. Scratch is not a
+backup: permanent inputs and outputs belong on the lab's designated storage
+according to the <a href="../data-organization/">data organization guide</a>.</p>
+<p>Request resources deliberately:</p>
+<ul>
+<li>start with a dry run and test data;</li>
+<li>use the smallest useful test job;</li>
+<li>record the cores, memory, and runtime needed;</li>
+<li>avoid loading modules and activating Conda environments at the same time; and</li>
+<li>monitor jobs with SLURM rather than running heavy commands on a login node.</li>
+</ul>
+<h2 id="r_and_python">R and Python<a class="headerlink" href="#r_and_python" title="Permanent link">&para;</a></h2>
+<p>Use explicit namespaces for R functions when it improves clarity, for example
+<code>dplyr::filter()</code> instead of relying on the current package load order. Manage
+project dependencies with <code>renv</code> and keep generated <code>renv</code> files under version
+control as appropriate.</p>
+<p>For Python, use a project-specific environment and record direct dependencies.
+Keep analysis code in scripts or notebooks that can be run from the top of the
+project, and move reusable functions into modules rather than copying them
+between notebooks.</p>
+<h2 id="before_archiving">Before archiving<a class="headerlink" href="#before_archiving" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] Raw inputs are complete, checksummed where appropriate, and stored on BigData.</li>
+<li>[ ] Metadata and sample identifiers match the submitted sequencing data.</li>
+<li>[ ] The project README describes the current workflow and storage locations.</li>
+<li>[ ] Code and configuration are committed to GitHub.</li>
+<li>[ ] Final results are copied to their permanent location.</li>
+<li>[ ] Temporary and duplicate files have been removed.</li>
+<li>[ ] A repository or archive release identifies the version used for outputs.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../intro/" class="btn btn-neutral float-left" title="Lab Introduction"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../data-organization/" class="btn btn-neutral float-right" title="Data Organization">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/parisodlab/dry-guide" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../intro/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../data-organization/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
