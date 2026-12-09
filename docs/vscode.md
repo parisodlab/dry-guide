@@ -5,6 +5,18 @@
 
 This guide will walk you through how to connect to a remote server using Visual Studio Code (VScode). This is useful if you want to edit files on a remote server without having to use a terminal or a text editor like `vim` or `nano`. You can also setup keybindings to run code on the remote server, which is useful to document your code while you are creating and testing it.
 
+Before configuring Remote - SSH, make sure the local machine has a current
+OpenSSH client. Update SSH through the operating system or package manager and
+check the installed version:
+
+```bash
+ssh -V
+```
+
+Do not continue troubleshooting with an SSH client from an unsupported or
+outdated operating system distribution. Keep both the local SSH client and the
+VS Code Remote - SSH extension up to date.
+
 ## Steps
 
 
@@ -55,7 +67,7 @@ If you want to avoid entering your password every time you connect to the remote
    Host <host>
      HostName <host>
      User <username>
-     IdentityFile "path/to/.ssh/keys/<host>_rsa"
+     IdentityFile ~/.ssh/keys/<host>_ed25519
    ```
    Replace the placeholders:
    - `<host>`: The remote server's hostname or IP address.
@@ -65,16 +77,17 @@ If you want to avoid entering your password every time you connect to the remote
 
 1. Generate a public/private key pair:
    ```bash
-   ssh-keygen -q -b 2048 -P "" -f path/to/.ssh/keys/<host>_rsa -t rsa
+   mkdir -p ~/.ssh/keys
+   ssh-keygen -t ed25519 -a 100 -f ~/.ssh/keys/<host>_ed25519
    ```
    This creates:
-   - `path/to/.ssh/keys/<host>_rsa` (private key)
-   - `path/to/.ssh/keys/<host>_rsa.pub` (public key)
+   - `~/.ssh/keys/<host>_ed25519` (private key)
+   - `~/.ssh/keys/<host>_ed25519.pub` (public key)
 
 2. Ensure the keys are stored securely:
    ```bash
-   chmod 700 path/to/.ssh
-   chmod 600 path/to/.ssh/keys/<host>_rsa
+   chmod 700 ~/.ssh ~/.ssh/keys
+   chmod 600 ~/.ssh/keys/<host>_ed25519
    ```
 
 **3. Copy the Public Key to the Remote Server**  
@@ -83,7 +96,7 @@ You can use any method to transfer the public key to the remote server:
 
 **Using `scp`**  
    ```bash
-   scp path/to/.ssh/keys/<host>_rsa.pub <username>@<host>:~/
+   scp ~/.ssh/keys/<host>_ed25519.pub <username>@<host>:~/
    ```
 
 
@@ -97,14 +110,14 @@ You can use any method to transfer the public key to the remote server:
 2. Set up the public key for SSH authentication:
    ```bash
    mkdir -p ~/.ssh
-   cat ~/host_rsa.pub >> ~/.ssh/authorized_keys
+   cat ~/<host>_ed25519.pub >> ~/.ssh/authorized_keys
    chmod 700 ~/.ssh
    chmod 600 ~/.ssh/authorized_keys
    ```
 
    If `authorized_keys` doesn’t exist:
    ```bash
-   mv ~/host_rsa.pub ~/.ssh/authorized_keys
+   mv ~/<host>_ed25519.pub ~/.ssh/authorized_keys
    chmod 600 ~/.ssh/authorized_keys
    ```
 
@@ -125,7 +138,7 @@ You can use any method to transfer the public key to the remote server:
    Remote-SSH: Connect to Host...
    ```
 
-3. Choose the host configured in `path/to/.ssh/config`. You should connect to your server without entering a password.
+3. Choose the host configured in `~/.ssh/config`. You should connect to your server without entering a password.
 
 **Troubleshooting**  
 

@@ -17,13 +17,19 @@ Register new user by requesting IBU allocation and parisod group access to Pierr
 		
 ## Signing into IBU
 
-After you gain access to the cluster you can login using:
+Before connecting, make sure your local machine has a current OpenSSH client.
+Update SSH through your operating system or package manager, then verify it with
+`ssh -V`. Use a currently supported OpenSSH release rather than an old client
+bundled with an unsupported operating system.
+
+After you gain access to the cluster you can log in using:
 
 ```
 ssh <user_id>@login8.hpc.binf.unibe.ch
 ```
 
-To avoid typing in the password everytime, one can [set up a ssh key](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-2).
+To avoid typing the password every time, set up an SSH key as described in the
+[VS Code SSH guide](vscode.md#4_passwordless_ssh_access_in_vs_code).
 
 If you are not familiar with what a bash profile is, [take a look at this](https://www.quora.com/What-is-bash_profile-and-what-is-its-use).
 
