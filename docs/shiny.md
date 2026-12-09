@@ -88,6 +88,8 @@ Check out this great overview on [reactivity](https://shiny.rstudio.com/articles
 
 ## Publishing your shiny app to shinyapps.io
 
-After testing your new shiny app in Rstudio, you might be ready to deploy to the web for other people to access! The Andersen Lab has their own shinyapps.io account, so if you are making a lab-related app it is best to use this account (for login details, ask Robyn!)
+After testing your new Shiny app in RStudio, you might be ready to deploy it for
+others to access. Ask the lab administrator which deployment account and access
+policy should be used for lab applications.
 
 Publishing is simple - press the "publish" button in the upper right-hand corner of your running application and follow the prompts to select the right account. Once published, your application will be available at `https://parisod-lab.shinyapps.io/{your_app_name}`

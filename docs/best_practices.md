@@ -1,56 +1,109 @@
-These best practices are just a few of the important organizarion tips and tricks for reproducible research. If you have more ideas, contact Rimjhim!
+# Computational Best Practices
 
-### General
+These rules make analyses easier to reproduce, review, and hand over. They
+apply unless a project has a documented reason to do something differently.
 
-* You should be doing most (if not all) of your analyses on IBU data and project directories (not your home directory)
-   * It is important to make sure the code is backed up/saved with version history on ParisodLab github to allow other lab members to access your code/scripts when necessary. This needs an efficient organization of your data and scripts for each project.
+## Project organization
 
-* Do **NOT** use spaces in names of files or folders. Try not to use spaces in column names too (although sometimes it is necessary for a final table output)
-   * Computers often have a hard time reading spaces and code used to ignore spaces can vary from program to program
-   * Instead, you can use `_` or `.` or `-` or capitalization (`fileName.txt`)
-   * Some suggested project folder structure might look like something below:
-      ![directory_structure](img/directory_structure.png)
+Every active project should have a clear owner, a `README`, and a structure that
+separates raw data, code, configuration, and generated output. A minimal layout
+is:
 
-!!! danger "**NEVER** replace raw data!!!!!" 
-    You should save your raw data in the rawest format, and submitted to ENA as soon as possible and backed up on BigData untill publication. Write a script to analyze it, then if you wish, save the processed data for further use. This is important because it always allows you to go back to the original raw data in case something happens. 
+```text
+project/
+├── README.md
+├── data/
+│   ├── raw/
+│   └── metadata/
+├── workflow/
+├── config/
+├── results/
+└── reports/
+```
 
+- Keep raw data unchanged and read-only.
+- Write code that reconstructs derived data instead of editing outputs manually.
+- Document input locations, required software, commands, and expected outputs in
+  the project `README`.
+- Add a short README to important output directories so another person can
+  identify how the files were produced.
+- Remove obsolete intermediate files after preserving the inputs, code, and
+  final results needed to reproduce the analysis.
 
-* Include a `README.md` (or `README.txt`) file in each project folder to explain where the data and scripts can be found for certain analyses. Trust me, after a few years you will definitely forget…
-   * And don’t forget to update the `README` regularly, an old `README` doesn’t do anyone good!
+## Naming
 
-* Either use full path names in scripts or be explicit about where the working directory is
-   * This is important to allow other people to run your code (or might even be helpful for you if you ever reorganize folders one day)
+- Do not use spaces in file or directory names.
+- Use stable, descriptive names: `sample_id`, `population`, `collection_date`.
+- Prefer ISO dates (`YYYY-MM-DD` or `YYYYMMDD`).
+- Use extensions that match the file contents.
+- Never use names such as `final_final2.tsv`; version code and configuration with
+  Git instead.
 
-* As much as possible, ensure that your processed data is “tidy” (see below). This doesn’t work for all complex data types, but it should be a general norm to follow.
-   * Each variable must have its own column
-   * Each observation must have its own row
-   * Each value must have its own cell
-   * No color or highlighting
-   * No empty cells (fill with `NA` if necessary)
-   * Save data as plain text files (`.csv`, `.tsv`, `.txt` etc. -- NOT `.xls`!!!)
+## Data tables
 
-!!! warning "A Big No to Excel" 
-    Never open a file in Excel and save it as an Excel file.
-    Excel has a habit of modifying data without notice. Instead, use a text editor or a program  like R or Python to save files as .csv, .tsv, or .txt to preserve data integrity.
+Use plain-text tables where practical. Keep data rectangular and consistent:
 
-### R
+- each variable has one column;
+- each observation has one row;
+- each value has one cell;
+- missing values are represented consistently, usually as `NA`;
+- column names contain no spaces; and
+- data values do not contain formatting or calculations.
 
-* **ALWAYS** use namespaces before functions from packages (i.e. `dplyr::filter()` instead of `filter()`)
-   * This includes `ggplot2` and especially `dplyr`!!!
-   * Some packages have functions with the same name, so adding a namespace is crucial for reproducibility.
-   * Also, this helps other people read your code by knowing which functions came from which packages
+Use `.csv` or `.tsv` for exchange and analysis. Spreadsheets are suitable for data
+entry, but should be exported to a stable text format before analysis. Opening
+and re-saving a text table in spreadsheet software can silently change sample
+identifiers, dates, and numeric values.
 
-* When piping with Tidyverse (`%>%`), press `<Enter>` to go to the next line after a pipe
-   * This makes your code more readable
-   * In fact, general practices state no more than 80-100 characters per line of code EVER to increase readability
+## Reproducibility
 
-### IBU
+- Store scripts and small configuration files in the
+  [ParisodLab GitHub organization](https://github.com/parisodlab).
+- Commit meaningful changes rather than waiting until a project is complete.
+- Record environment dependencies in a lock file or environment specification.
+- Record the workflow repository and commit used for publication analyses.
+- Keep the exact commands or workflow configuration used to generate important
+  results.
+- Generate figures and tables from scripts rather than editing them by hand.
 
-* You should be doing most (if not all) of your analyses in `/data/projects/<project_name>/<user_id>` or `/data/users/<user_id>` (not your home directory (i.e. `/home/<user_id>`))
+Before handing over a project, confirm that a new user can follow the README
+from a clean checkout to the final results.
 
-!!! Important
-    Main exception: Snakemake and Nextflow temporary working directories should NOT be on `/data` (it will fill us up!) but rather in the scratch space which can be accessed with the variable $SCRATCH on IBU. It assigns a temporary scratch directory for each job that is run.
+## IBU
 
-### Python
+Run analysis in `/data/projects/<project>/<user_id>` or the assigned user
+workspace, not in the home directory. Do not use BigData as a compute filesystem.
 
-[ Needs filling in from someone who uses python :) ]
+Keep temporary Snakemake working files in IBU scratch storage. Scratch is not a
+backup: permanent inputs and outputs belong on the lab's designated storage
+according to the [data organization guide](data-organization.md).
+
+Request resources deliberately:
+
+- start with a dry run and test data;
+- use the smallest useful test job;
+- record the cores, memory, and runtime needed;
+- avoid loading modules and activating Conda environments at the same time; and
+- monitor jobs with SLURM rather than running heavy commands on a login node.
+
+## R and Python
+
+Use explicit namespaces for R functions when it improves clarity, for example
+`dplyr::filter()` instead of relying on the current package load order. Manage
+project dependencies with `renv` and keep generated `renv` files under version
+control as appropriate.
+
+For Python, use a project-specific environment and record direct dependencies.
+Keep analysis code in scripts or notebooks that can be run from the top of the
+project, and move reusable functions into modules rather than copying them
+between notebooks.
+
+## Before archiving
+
+- [ ] Raw inputs are complete, checksummed where appropriate, and stored on BigData.
+- [ ] Metadata and sample identifiers match the submitted sequencing data.
+- [ ] The project README describes the current workflow and storage locations.
+- [ ] Code and configuration are committed to GitHub.
+- [ ] Final results are copied to their permanent location.
+- [ ] Temporary and duplicate files have been removed.
+- [ ] A repository or archive release identifies the version used for outputs.

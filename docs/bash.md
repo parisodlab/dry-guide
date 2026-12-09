@@ -102,6 +102,9 @@ For more, check out the [bcftools manual](https://samtools.github.io/bcftools/ho
 
 ## Screen
 
-Screen can be used to run things in the background. It is extremely useful if you need to run things on quest without worry that they will be terminated if you log out or get kicked off. This is essential when running __nextflow__ because pipelines can sometimes run for many hours and its likely you will be kicked off in that time or lose your connection.
+Screen can be used to keep interactive work running if your SSH connection is
+lost. For computationally intensive or long-running workflows on IBU, use
+Snakemake's SLURM profile or submit a batch job instead of relying on a process
+running on a login node.
 
 * [Screen basics](https://www.linode.com/docs/networking/ssh/using-gnu-screen-to-manage-persistent-terminal-sessions)

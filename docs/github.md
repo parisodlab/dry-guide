@@ -166,20 +166,11 @@ VSCode has a built-in source control extension that makes it easy to use git com
 
 3. Add a commit message and click the checkmark to commit changes
 
-![commit changes](img/commit_changes.png)
-
 4. Click the three dots to push changes to the remote repository
-
-![push changes](img/push_changes.png)
 
 5. Click the three dots to pull changes from the remote repository
 
-![pull changes](img/pull_changes.png)
-
 6. Click the three dots to create a new branch
-
-![new branch](img/new_branch.png)
-
 
 # Resources
 

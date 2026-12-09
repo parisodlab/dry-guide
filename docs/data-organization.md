@@ -1,87 +1,70 @@
-# Data Organization Guidelines
+# Data Organization
 
-This page outlines how to handle, store, and back up your NGS data so that everyone in the lab has access to well-organized and secure data.
-
----
-
-## 1. Data Submission
-
-* **Submit Raw Data Promptly:**  
-   When you receive raw data from the NGS facility, submit it to either **ENA** or **NCBI**.
-   - **Include Metadata:** Attach all necessary metadata.
-   - **Set an Embargo:** Apply an embargo if needed, as soon as possible.
-
-* Check out [ENA Guidelines](ena.md) for detailed instructions on how to submit data to ENA.
+Purpose: concise lab rules for accounts, storage locations, backup, and quick actions.
 
 ---
 
-## 2. Data Storage Requirements
+## Storage roles (one line each)
 
-* **BigData Server:**
-   - Store **raw data** and **final unfiltered results** (e.g., unfiltered VCF files and other outputs) on the BigData server as soon as they are ready.
-   - Move **final filtered results** to the BigData server promptly.
-
-* **IBU Account for Long-Term Users:**
-   - All long-term users of the Parisod lab should obtain an **IBU account** as soon as possible.
-   - **Transfer raw data** to your IBU account.
-   - Create and maintain analysis scripts and pipelines, and always use **version control on the ParisodLab GitHub**.
+- IBU — active analysis workspace (obtain from lab admin). Use for compute and working copies.
+- BigData — permanent storage (write-once, read-many): `Archives/`, `Raw_data/`, `Shared/`, `Users/your_name/`.
+- Common — shared light resources (protocols, presentations, greenhouse logs).
+- p910 — gateway and temporary testing; only the `BACKUP` folder is auto-backed up (quota applies).
 
 ---
 
-## 3. Server Usage Guidelines
+## Quick workflow (what to do)
 
-### Using p910
-
-#### **Purpose**  
-The **p910** server serves **only** as a gateway to access the following UniFR network drives:  
-
-- **BigData**  
-- **Common**  
-- **OneCopy**  
-- Other designated network drives  
-
-#### **Usage Restrictions**  
-
-- **Do not store data long-term** on the `/media/Data` drives.  
-- These drives are intended **only** for:  
-    - Testing scripts  
-    - Temporary storage for short-term users (or those without IBU access)  
-    - Managing data transfers between sequencing servers and BigData  
-
-#### **Documentation Management**  
-
-The **p910** server is also used by the system administrator for managing lab documentation, which is version-controlled on the **ParisodLab GitHub**.  
+1. Submit raw data to **ENA/NCBI** with full metadata and embargo when required.
+2. Keep working copies on **IBU** and a permanent copy on **BigData → Raw_data/**.
+3. Run analyses on **IBU**; test on **p910** only. When finished, move final results to **BigData** (`Users/` or `Shared/`) and push scripts to GitHub.
+4. After publication, deposit to the public repository and move to **BigData → Archives/** with a README and DOI.
 
 ---
 
-## 4. Backup Guidelines on p910
+## Connection paths
 
-!!! important "Precious Data"
-    If you have valuable data that is not considered temporary, please move it to **BigData** as soon as possible.
-
-* **BACKUP Folder (for p910):**
-   - A folder named **"BACKUP"** is provided at the base of each drive on the **p910** server.
-   - **Important:** Only data stored in this BACKUP folder on p910 will be automatically backed up.
-   - Create a subfolder within **BACKUP** with your name and place all critical files there.
-   - Organize your data within the subfolder, you should have a clear structure for your data.
-   - An **automatic backup script** will copy data from the BACKUP folder to BigData every evening at **5 PM**.
-   - We **do not guarantee backups** for any data stored elsewhere.
-
-!!! important "Backup Quota"
-    Each user is allowed a maximum backup of **1TB**. You will be notified if you exceed this limit. Keep your data organized and remove unnecessary files to avoid exceeding the limit.  
-    If you require additional storage space, please contact the lab administrator.
+- BigData (macOS/Linux): `smb://bigdata.unifr.ch/science/biol/groupe_parisod/`
+- BigData (Windows): `\\bigdata.unifr.ch\science\biol\groupe_parisod\`
+- Common (macOS/Linux): `smb://common.unifr.ch/biol/_Ecologie/Parisod_group/`
+- Common (Windows): `\\common.unifr.ch\biol\_Ecologie\Parisod_group\`
 
 ---
 
-## 5. Key Takeaways
+## Backup rules (p910)
 
-* **Submit raw NGS data** with complete metadata and embargo settings to ENA/NCBI as soon as possible.
-* **Ensure metadata** for DNA/RNA samples is detailed and includes:
-   - Basic information (population, subspecies, elevation, etc.)
-   - Additional fields from the ENA checklist (propagation, soil properties, health status, etc.)
-   - Extended metadata when available (environmental context, collection methods, treatment regimens, and sample measurements).
-   - **Mandatory sequencing library metadata** (sample, study, instrument model, library details, file names, checksums, and design specifications).
+- Only `/media/Data/BACKUP/your_name/` on p910 is auto-backed up nightly to BigData at 17:00.
+- Per-user backup quota: **1 TB**. Clean up duplicates and obsolete files; contact lab admin if you need more.
+- BigData is the canonical long-term store — do not rely on p910 alone.
 
-* **Store data on BigData** and use your IBU account for transferring raw data and developing analysis pipelines.
-* **Use p910 only to access network drives;** do not store long-term data on the `/media/Data` drives.
-* **Back up important data** using the BACKUP folder on p910 to ensure secure, automated backups.
+---
+
+## Quick answers
+
+- Received raw data? ENA/NCBI → IBU (work) → BigData `Raw_data/` (store).
+- Where run analysis? IBU. Test on p910. Never use BigData for heavy compute.
+- Finished analysis? Move final outputs to BigData `Users/` or `Shared/`, push scripts to GitHub.
+- Need to share protocol/presentation? Put it on Common → `Research_doc/` or `Presentations/`.
+
+---
+
+## Checklist (short)
+
+- [ ] Submit raw data with metadata
+- [ ] Use IBU for analysis; BigData for permanent storage
+- [ ] Version-control scripts on ParisodLab GitHub
+- [ ] Place shared docs on Common
+- [ ] Backup critical temp files to p910 `BACKUP/` only
+- [ ] Add README and follow naming conventions
+
+---
+
+## Contacts
+
+- Lab administrator — IBU accounts, quotas, storage policy
+- System administrator — p910 and backup
+- IT support — network drive connections
+
+---
+
+Last updated: November 2025

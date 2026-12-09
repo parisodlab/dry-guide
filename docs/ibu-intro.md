@@ -1,4 +1,4 @@
-# Introduction
+# IBU Access and Job Submission
 
 [TOC]
 
@@ -7,7 +7,7 @@ The Parisod Lab makes use of IBU, the HPC at University of Bern. Take some time 
 __[IBU Documentation](https://docs.pages.bioinformatics.unibe.ch/cluster-docs/)__
 
 !!! Note
-	New to the command line? Check out the [quick and dirty bash intro](bash.md) or [this introduction](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) first!
+	New to the command line? Start with the [command-line guide](bash.md) or [this introduction](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview).
 
 ## New Users
 
@@ -136,7 +136,11 @@ IBU has a collection of packages installed. You can run `module avail |& less` o
    
 ## Submitting jobs to IBU
 
-Jobs on IBU are managed by [SLURM](https://slurm.schedmd.com/). While most of our pipelines are managed by Nextflow, it is useful to know how to submit jobs directly to SLURM. Below is a template to submit an array job to SLURM that will run 10 parallel jobs. One can run it with `sbatch script.sh`. If you dig into the Nextflow working directory, you can see Nextflow actually generates such scripts and submits them to SLURM on your behalf. Thanks, Nextflow!
+Jobs on IBU are managed by [SLURM](https://slurm.schedmd.com/). Most lab
+pipelines use Snakemake profiles to submit rules to SLURM, but direct batch jobs
+are useful for standalone tasks. See [Snakemake on IBU](ibu-snakemake.md) for
+workflow execution. The following template submits a ten-task array with
+`sbatch script.sh`.
 
 ```
 #!/bin/bash

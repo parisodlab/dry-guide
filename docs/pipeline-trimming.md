@@ -1,45 +1,41 @@
-# trim.rules
+# Trimming
 
-[TOC]
+Trimming removes adapter sequence and low-quality bases before alignment. It is
+not always required; decide from the read-quality report and the sequencing
+library preparation.
 
-The [trim.rules](https://github.com/parisodlab/snakeGATK4_v2/blob/main/workflow/trim.rules) workflow performs FASTQ trimming to remove poor quality sequences and technical sequences such as adapters. It should be used with high-coverage genomic DNA.  
-The pipeline contains the rules for trimming fastq files using Trimmomatic in a Snakemake workflow.  
+The current implementation and Trimmomatic parameters live in
+[`snakeGATK4_v2`](https://github.com/parisodlab/snakeGATK4_v2). Use that
+repository rather than duplicating a long-lived copy of its rule logic here.
 
-The rules in this file perform the following tasks:
-- Import necessary libraries and modules
-- Read the configuration file
-- Define wildcard constraints for prefixes and samples
-- Define a function to get the fastq files for a given prefix
-- Define a function to get the trimmed fastq files for a given prefix
-- Define the 'trim' rule which specifies the input, output, log, benchmark, parameters, and wrapper for the Trimmomatic tool
+## Inputs
 
+- Paired FASTQ files listed in the sample sheet
+- Workflow configuration
+- Adapter and trimming settings required by the repository
+- Snakemake SLURM profile
 
+## Test first
 
-# Pipeline overview
+From the workflow root, inspect the proposed jobs:
 
-![Pipeline-overview](img/trim.rule.drawio.svg)
-
-* You have downloaded FASTQ Data to a subdirectory within a data directory. 
-* You have filled out the `config_main.yaml` file with the appropriate information.
-* You have installed base snakemake environment using `conda env create -f envs/snake_env.yaml` and activated it using `conda activate snake_env`
-
-# Usage
-
-## Testing the pipeline on IBU
-
-*This command uses a test dataset*
-
-```
-snakemake -np -s workflow/trim.rules --profile slurm 2>&1 | tee logs/log_trim.txt
+```bash
+mkdir -p logs
+snakemake -s workflow/trim.rules \
+  --profile slurm \
+  --dry-run \
+  2>&1 | tee logs/trim-dry-run.log
 ```
 
-## Running the pipeline on IBU
+## Execute
 
-You should run this in a screen session.
+After checking the dry run:
 
-*Note: if you are having issues running Snakemake or need reminders, check out the [Snakemake](ibu-snakemake.md) page.*
-
+```bash
+snakemake -s workflow/trim.rules \
+  --profile slurm \
+  2>&1 | tee logs/trim.log
 ```
-snakemake -s workflow/trim.rules --profile slurm 2>&1 | tee logs/log_trim.txt
-```
 
+Verify a subset of trimmed reads and the trimming report before proceeding to
+[mapping](pipeline-mapping.md). Keep original FASTQ files unchanged.
